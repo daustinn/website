@@ -12,7 +12,7 @@
   },
   "role": "Software Developer | Systems Engineering Background",
   "greeting": "What's up?",
-  "gretting-meta": "I'm David, and I design and build web applications, backend services, and open-source tools — focusing on clean engineering, reliability, and a straightforward user experience.",
+  "gretting-meta": "I build web apps, backend systems, and open-source developer tools. Lately focused on QueryEditor and slugtree.",
   "about": {
     "label": "About",
     "bio": "With a background in Systems Engineering, I work across the full stack — from designing databases and cloud infrastructure to building focused developer tools and responsive interfaces."
@@ -22,22 +22,22 @@
     "items": {
       "freelance": {
         "businessName": "Freelance",
-        "role": "Independent Software Developer",
-        "description": "end-to-end product development, AI integrations, and open-source libraries, deployed across AWS, Google Cloud, Vercel, Railway, and Firebase.",
+        "role": "Software Developer",
+        "description": "Shipped client products, AI integrations, and open-source libraries across AWS, GCP, and Vercel.",
         "from": "Dec 2025",
         "dateTime": "2025-12"
       },
       "lp": {
         "businessName": "Grupo La Pontificia",
         "role": "Software Developer",
-        "description": "infrastructure and DevOps workflows, CI/CD pipelines, VPS and database administration, security hardening, and production maintenance.",
+        "description": "Managed CI/CD pipelines, VPS servers, databases, and production deployments.",
         "from": "Jun 2023",
         "dateTime": "2023-06"
       },
       "acropolis": {
         "businessName": "Nueva Acrópolis",
         "role": "Full-Stack Developer",
-        "description": "web application development with React, TypeScript, Vite, and Supabase, covering database modeling and production deployments on Vercel.",
+        "description": "Built web apps and database schemas with React, TypeScript, and Supabase.",
         "from": "Apr 2022",
         "dateTime": "2022-04"
       }

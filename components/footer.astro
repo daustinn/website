@@ -2,8 +2,8 @@
 import { DAUSTINN } from '@/const'
 import { t, getLocaleByUrl, toggleLocale } from '@/translations'
 import updatedRaw from '@/UPDATED?raw'
-const date = new Date(updatedRaw)
 
+const date = new Date(updatedRaw)
 const locale = getLocaleByUrl(Astro.url)
 const nextLocale = locale === 'es' ? 'en' : 'es'
 
@@ -14,11 +14,14 @@ const formatted = date.toLocaleDateString(locale, {
 })
 ---
 
-<footer aria-labelledby="more-heading" class="container lg:pt-40 py-30">
-  <h2 id="more-heading" class="font-medium text-xl">
+<footer aria-labelledby="more-heading" class="mt-16 sm:mt-32">
+  <h2
+    id="more-heading"
+    class="mb-6 text-base font-medium text-heading"
+  >
     {t('more', Astro.url)}
   </h2>
-  <p class="pt-5">
+  <p class="text-base leading-[1.65] text-muted">
     {
       t('moreInfo', Astro.url)
         .split(' ')
@@ -27,23 +30,23 @@ const formatted = date.toLocaleDateString(locale, {
           const isSwitchLocale = cleanedWord === 'switch_locale'
           const isToken = word.includes('[[')
 
-          const href = cleanedWord
+          const linkHref = cleanedWord
             .replace('github_url', DAUSTINN.githubURL)
             .replace('email_url', `mailto:${DAUSTINN.mail}`)
             .replace('switch_locale', toggleLocale(Astro.url))
-          const isExternal = href.startsWith('https')
+          const isExternal = linkHref.startsWith('https')
 
           return (
             <span>
               {isToken ? (
                 <a
-                  href={href}
+                  href={linkHref}
                   target={isExternal ? '_blank' : undefined}
                   rel={isExternal ? 'noopener noreferrer' : undefined}
                   hreflang={isSwitchLocale ? nextLocale : undefined}
                   lang={isSwitchLocale ? nextLocale : undefined}
                   data-toggle-locale={isSwitchLocale ? nextLocale : undefined}
-                  class="underline"
+                  class="inline-link"
                 >
                   {cleanedWord
                     .replace('github_url', 'GitHub')
@@ -61,7 +64,7 @@ const formatted = date.toLocaleDateString(locale, {
         })
     }
   </p>
-  <p class="pt-20 opacity-60">
+  <p class="mt-12 text-sm text-muted/70">
     {t('updated-on', Astro.url)}{' '}<time datetime={date.toISOString()}
       >{formatted}</time
     >

@@ -1,6 +1,5 @@
 ---
 import Experiences from '@/components/experiences.astro'
-import FluidCursor from '@/components/fluid-cursor.astro'
 import Hero from '@/components/hero.astro'
 import Recents from '@/components/recents.astro'
 import { LANGUAGES } from '@/const'
@@ -60,10 +59,7 @@ const jsonLd = getJsonLd({
   isHome={true}
   jsonLd={jsonLd}
 >
-  <div class="opacity-30 pointer-events-none">
-    <FluidCursor />
-  </div>
   <Hero />
-  <Experiences />
   <Recents />
+  <Experiences />
 </Root>

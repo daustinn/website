@@ -6,28 +6,35 @@ const experiences = Object.values(t('experience.items', Astro.url))
 <section
   id="experience"
   aria-labelledby="experience-heading"
-  class="container lg:pt-40 pt-30"
+  class="mt-16 sm:mt-32"
 >
-  <h2 id="experience-heading" class="font-medium text-xl">
+  <h2
+    id="experience-heading"
+    class="mb-5 text-base font-medium text-heading sm:mb-6"
+  >
     {t('experience.title', Astro.url)}
   </h2>
-  <ul class="pt-5 flex flex-col gap-4">
+  <ul class="flex flex-col gap-6">
     {
-      experiences.map((value) => {
-        return (
-          <li class="group py-2">
-            <h3 class="block font-semibold">
-              {value.businessName} -{' '}
-              <time datetime={value.dateTime} class="opacity-60">
-                {value.from}
-              </time>
+      experiences.map((value) => (
+        <li class="flex flex-col gap-0.5">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+            <h3 class="text-base font-medium text-heading">
+              {value.businessName}
+              <span class="font-normal text-muted"> · {value.role}</span>
             </h3>
-            <p class="block py-1 lg:text-balance">
-              {value.role} - <span class="opacity-60">{value.description}</span>
-            </p>
-          </li>
-        )
-      })
+            <time
+              datetime={value.dateTime}
+              class="text-base text-muted tabular-nums"
+            >
+              {value.from}
+            </time>
+          </div>
+          <p class="text-base leading-[1.6] text-muted">
+            {value.description}
+          </p>
+        </li>
+      ))
     }
   </ul>
 </section>

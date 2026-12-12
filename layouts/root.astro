@@ -78,12 +78,11 @@ const jsonLd =
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preload"
-      href="/young-serif.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin="anonymous"
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+      rel="stylesheet"
     />
     {
       ogImage && (
@@ -100,8 +99,17 @@ const jsonLd =
     <meta name="publisher" content={seoConfig.author} />
     <meta name="robots" content={robots} />
     <meta name="googlebot" content={robots} />
-    <meta name="theme-color" content={seoConfig.themeColor} />
-    <meta name="color-scheme" content="light" />
+    <meta
+      name="theme-color"
+      content="#fdfdfc"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#111110"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta name="color-scheme" content="light dark" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="application-name" content={seoConfig.siteName} />
     <meta name="apple-mobile-web-app-title" content={seoConfig.siteName} />
@@ -164,26 +172,19 @@ const jsonLd =
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body class="min-h-svh flex flex-col">
+  <body class="min-h-svh antialiased">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-background"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-foreground focus:px-3 focus:py-1.5 focus:text-sm focus:font-medium focus:text-background"
     >
       {skipLabel}
     </a>
-    <Header isHome={isHome} />
-    <main id="main-content" class="grow">
-      <slot />
-    </main>
-    <Footer />
+    <div class="container pt-16 pb-16 sm:pt-28 sm:pb-32">
+      <Header isHome={isHome} />
+      <main id="main-content">
+        <slot />
+      </main>
+      <Footer />
+    </div>
   </body>
 </html>
-
-<style>
-  html,
-  body {
-    margin: 0;
-    width: 100%;
-    height: 100%;
-  }
-</style>

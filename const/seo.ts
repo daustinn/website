@@ -6,7 +6,7 @@ export const seoConfig = {
   siteName: DAUSTINN.alias,
   author: DAUSTINN.name,
   twitter: '@daustinndev',
-  themeColor: '#f5f5f5',
+  themeColor: '#fdfdfc',
   ogImage: '/og-image.avif',
   ogImageType: 'image/avif',
   ogImageWidth: 460,

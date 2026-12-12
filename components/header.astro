@@ -10,24 +10,25 @@ const locale = getLocaleByUrl(Astro.url)
 const navLabel = locale === 'es' ? 'Navegación principal' : 'Main navigation'
 ---
 
-<header class="pt-5 lg:pt-20">
-  <nav class="container flex" aria-label={navLabel}>
-    <div class="grow">
-      <a href={href(Astro.url, '/')} class="hover:underline">
-        <span class="text-xl font-medium"> Daustinn. </span>
-      </a>
-      {
-        isHome ? (
-          <h1 class="tracking-tight text-lg font-medium opacity-60">
-            {t('role', Astro.url)}
-          </h1>
-        ) : (
-          <p class="tracking-tight text-lg font-medium opacity-60">
-            {t('role', Astro.url)}
-          </p>
-        )
-      }
-    </div>
+<header class={isHome ? 'mb-24 sm:mb-32' : 'mb-14 sm:mb-20'}>
+  <nav class="flex flex-col items-start" aria-label={navLabel}>
+    <a
+      href={href(Astro.url, '/')}
+      class="inline-block text-base font-medium leading-[1.5] text-heading no-underline"
+    >
+      Daustinn
+    </a>
+    {
+      isHome ? (
+        <h1 class="text-base font-medium leading-none text-muted">
+          {t('role', Astro.url)}
+        </h1>
+      ) : (
+        <p class="text-base font-medium leading-none text-muted">
+          {t('role', Astro.url)}
+        </p>
+      )
+    }
   </nav>
 </header>
 

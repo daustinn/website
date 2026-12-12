@@ -12,7 +12,7 @@
   },
   "role": "Desarrollador de Software | Ingeniería de Sistemas",
   "greeting": "¿Que tal?",
-  "gretting-meta": "Soy David, diseño y desarrollo aplicaciones web, servicios backend y herramientas open-source, cuidando la arquitectura, el rendimiento y una experiencia de uso clara.",
+  "gretting-meta": "Construyo aplicaciones web, sistemas backend y herramientas open-source. Últimamente enfocado en QueryEditor y slugtree.",
   "about": {
     "label": "Sobre mí",
     "bio": "Con formación en Ingeniería de Sistemas, trabajo a lo largo de todo el stack: desde el diseño de bases de datos e infraestructura en la nube hasta interfaces limpias y herramientas para desarrolladores."
@@ -22,22 +22,22 @@
     "items": {
       "freelance": {
         "businessName": "Freelance",
-        "role": "Desarrollador de Software Independiente",
-        "description": "desarrollo integral de productos, integraciones con IA y librerías open-source, desplegados en AWS, Google Cloud, Vercel, Railway y Firebase.",
+        "role": "Desarrollador de Software",
+        "description": "Desarrollo de productos para clientes, integraciones con IA y librerías open-source en AWS, GCP y Vercel.",
         "from": "Dic 2025",
         "dateTime": "2025-12"
       },
       "lp": {
         "businessName": "Grupo La Pontificia",
         "role": "Desarrollador de Software",
-        "description": "infraestructura y flujos DevOps, pipelines CI/CD, administración de servidores VPS y bases de datos, seguridad y mantenimiento en producción.",
+        "description": "Gestión de pipelines CI/CD, servidores VPS, bases de datos y despliegues en producción.",
         "from": "Jun 2023",
         "dateTime": "2023-06"
       },
       "acropolis": {
         "businessName": "Nueva Acrópolis",
         "role": "Desarrollador Full-Stack",
-        "description": "desarrollo de aplicaciones web con React, TypeScript, Vite y Supabase, incluyendo modelado de bases de datos y despliegue en producción con Vercel.",
+        "description": "Desarrollo de aplicaciones web y modelado de bases de datos con React, TypeScript y Supabase.",
         "from": "Abr 2022",
         "dateTime": "2022-04"
       }
@@ -53,7 +53,7 @@
   "see-more": "Ver más",
   "learn-more": "Leer más",
   "things-i-have-done-recently": "Algunos de mis últimos trabajos.",
-  "projects": "Projects",
+  "projects": "Proyectos",
   "try": "Probar",
   "now": "ahora",
   "back": "Volver",

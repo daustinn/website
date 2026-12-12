@@ -36,6 +36,7 @@ const description =
 const keywords = data?.frontMatter.keywords as string | undefined
 const ogImage = data?.frontMatter.image as string | undefined
 const site = data?.frontMatter.site ? String(data.frontMatter.site) : undefined
+const siteHostname = site ? new URL(site).hostname : undefined
 
 const normalizedPath = `/${slug.join('/')}/`
 const canonicalURL = new URL(normalizedPath, seoConfig.url).toString()
@@ -50,7 +51,7 @@ const jsonLd = getArticleJsonLd({
 })
 
 const highlighter = await createHighlighter({
-  themes: ['andromeeda'],
+  themes: ['github-light', 'github-dark'],
   langs: ['typescript', 'tsx', 'json', 'bash']
 })
 
@@ -61,7 +62,11 @@ renderer.code = ({ text, lang }) => {
 
   return highlighter.codeToHtml(text, {
     lang: language,
-    theme: 'andromeeda'
+    themes: {
+      light: 'github-light',
+      dark: 'github-dark'
+    },
+    defaultColor: false
   })
 }
 
@@ -94,59 +99,56 @@ const navLabel =
   ogType="article"
   jsonLd={jsonLd}
 >
-  <nav class="border-t pt-5 mt-6" aria-label={navLabel}>
-    <div class="container">
-      <a
-        id="back-button"
-        href={`/${locale}/`}
-        class="flex w-fit text-sm items-center font-semibold gap-2 hover:bg-white/80 rounded-lg px-3 py-1"
-      >
-        <ArrowBack width={18} aria-hidden="true" />
-        {t('back', Astro.url)}
-      </a>
-    </div>
+  <nav class="mb-8" aria-label={navLabel}>
+    <a
+      id="back-button"
+      href={`/${locale}/`}
+      class="inline-flex items-center gap-1.5 text-sm text-muted no-underline transition-colors hover:text-heading"
+    >
+      <ArrowBack width={15} aria-hidden="true" />
+      <span>{t('back', Astro.url)}</span>
+    </a>
   </nav>
-  <article class="container">
-    <header class="py-10 text-center space-y-2">
-      <h1 class="font-young-serif text-4xl font-medium">
-        {projectTitle}
-      </h1>
-      <p class="text-base max-w-[70%] mx-auto text-center text-balance">
+  <article>
+    <header class="mb-10 space-y-3">
+      <div
+        class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"
+      >
+        <h1 class="text-xl font-semibold tracking-tight text-heading">
+          {projectTitle}
+        </h1>
+        {
+          site && siteHostname && (
+            <a
+              href={site}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-link text-sm"
+            >
+              {siteHostname}
+            </a>
+          )
+        }
+      </div>
+      <p class="text-base leading-[1.65] text-muted">
         {data?.frontMatter.description}
       </p>
       {
-        site && (
-          <a
-            href={site}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-block mt-4! hover:scale-105 transition-[scale] text-sm rounded-2xl py-4 font-semibold bg-foreground text-background px-3"
-          >
-            {t('try', Astro.url)} {projectTitle} {t('now', Astro.url)}
-            <ArrowBack
-              width={20}
-              class="rotate-125 ml-2 inline-block"
-              aria-hidden="true"
-            />
-          </a>
-        )
-      }
-      {
         data?.frontMatter.image && (
-          <div class="overflow-hidden mt-5 border shadow-sm rounded-2xl">
+          <div class="mt-6 w-fit overflow-hidden rounded-lg border border-border">
             <img
               src={String(data?.frontMatter.image)}
               alt={projectTitle ?? ''}
               loading="eager"
               decoding="async"
               fetchpriority="high"
-              class="w-full h-full object-cover"
+              class="h-full w-full object-cover"
             />
           </div>
         )
       }
     </header>
-    <section class="mb-10 prose__content" set:html={html} />
+    <section class="prose__content" set:html={html} />
   </article>
 </Root>
 
